@@ -221,6 +221,11 @@ window.SITE_CONTENT = {
           "name": "Lead Operational",
           "desc": "Lead strategy Manufactur dengan peningkatan 30% pertahunnya",
           "level": 90
+        },
+        {
+          "name": "Developed Training Programs",
+          "desc": "Mengembangkan program kerja pelatihan karyawan dan meningkatkan kinerja 20%",
+          "level": 90
         }
       ],
       "title": "Keahlian &\nKompetensi"
