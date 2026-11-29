@@ -60,6 +60,15 @@ window.SITE_CONTENT = {
           "name": "Profesi Supply Chain Manager",
           "show": true,
           "year": "2026"
+        },
+        {
+          "name": "ISO 9001",
+          "issuer": "PT. Chocomoty Cokelat Persada",
+          "year": "2026",
+          "desc": "Mengimplementasikan standard Internasional yang secara konsistem menghasilkan produk atau layanan yang memenuhi kebutuhan pelanggan sesuai dengan regulasi",
+          "file": null,
+          "show": true,
+          "uid": "umx1k3nr8zag7"
         }
       ],
       "title": "Sertifikasi &\nPelatihan"
