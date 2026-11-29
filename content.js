@@ -69,6 +69,15 @@ window.SITE_CONTENT = {
           "file": null,
           "show": true,
           "uid": "umx1k3nr8zag7"
+        },
+        {
+          "name": "GMP",
+          "issuer": "PT. Chocomory Cokelat Persada",
+          "year": "2026",
+          "desc": "Memastikan kepatuhan standard GMP, HACCP dan Halal serta K3 dan mendukung adanya audit internal atau External",
+          "file": null,
+          "show": true,
+          "uid": "umx1k6mtvsypn"
         }
       ],
       "title": "Sertifikasi &\nPelatihan"
