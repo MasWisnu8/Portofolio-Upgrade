@@ -591,6 +591,24 @@ window.SITE_CONTENT = {
       "updatedAt": 1795942300785,
       "createdAt": 1795942300785,
       "id": "pmx1loc4xkjsa"
+    },
+    {
+      "title": "Kunjungan dari Fotec ke Chocomory",
+      "category": "Meeting",
+      "date": "2026-11-18",
+      "summary": "Team dari Fotec melakukan kunjungan kerja ke Chocomoey untuk menjalin kerjasama",
+      "body": "Melakukan brainstorming terkait seluruh mesin yang mereka punya dan membangun relasi untuk pemenuhan kebutuhan new pabrik",
+      "link": "",
+      "cover": "77aaa46494fa1858dfb53eeb71b78996",
+      "photos": [
+        {
+          "id": "77aaa46494fa1858dfb53eeb71b78996",
+          "caption": ""
+        }
+      ],
+      "updatedAt": 1795942439170,
+      "createdAt": 1795942439170,
+      "id": "pmx1lrawyadxj"
     }
   ],
   "private": {}
@@ -644,5 +662,6 @@ window.SITE_ASSETS = {
   "a66616edc52fb069dac2388a0ed2226d": "assets/img/a66616edc52fb069dac2388a0ed2226d.jpg",
   "6d53e1d9faeef89c53e7f71710d93937": "assets/img/6d53e1d9faeef89c53e7f71710d93937.jpg",
   "b47a9b4c3e258b3f4b38779900e3aacc": "assets/img/b47a9b4c3e258b3f4b38779900e3aacc.jpg",
-  "8b2598290e1592e8cec021928428dc76": "assets/img/8b2598290e1592e8cec021928428dc76.jpg"
+  "8b2598290e1592e8cec021928428dc76": "assets/img/8b2598290e1592e8cec021928428dc76.jpg",
+  "77aaa46494fa1858dfb53eeb71b78996": "assets/img/77aaa46494fa1858dfb53eeb71b78996.jpg"
 };
