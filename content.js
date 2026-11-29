@@ -216,6 +216,11 @@ window.SITE_CONTENT = {
           "desc": "Claude Code, ChatGPT, dan AI Agent.",
           "level": 80,
           "name": "Software AI"
+        },
+        {
+          "name": "Lead Operational",
+          "desc": "Lead strategy Manufactur dengan peningkatan 30% pertahunnya",
+          "level": 90
         }
       ],
       "title": "Keahlian &\nKompetensi"
