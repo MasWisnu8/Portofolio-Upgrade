@@ -609,6 +609,36 @@ window.SITE_CONTENT = {
       "updatedAt": 1795942439170,
       "createdAt": 1795942439170,
       "id": "pmx1lrawyadxj"
+    },
+    {
+      "title": "Trial Mesin Metal Detector - Ishida",
+      "category": "Trial Mesin",
+      "date": "2026-11-26",
+      "summary": "Trial Mesin Metal Detector dan X-Ray",
+      "body": "Menerjemahkan kebutuhan alat pendeteksi temuan berupa penyimpangan terhadap produk dengan menggunakan mesin metal detector atau mesin X-Ray sesuai dengan kebutuhan saat ini",
+      "link": "",
+      "cover": "4a9df85e5fcf34d6ff28930fe8841161",
+      "photos": [
+        {
+          "id": "a03d4fd8b13487f7dba0ef3b8ec3c994",
+          "caption": ""
+        },
+        {
+          "id": "4a9df85e5fcf34d6ff28930fe8841161",
+          "caption": ""
+        },
+        {
+          "id": "d714c0eab36e9ea63f0afe12975fc453",
+          "caption": ""
+        },
+        {
+          "id": "72a267d2e74bac4e97ce8014c301d7f9",
+          "caption": ""
+        }
+      ],
+      "updatedAt": 1795942595260,
+      "createdAt": 1795942595260,
+      "id": "pmx1luncsfc1f"
     }
   ],
   "private": {}
@@ -663,5 +693,9 @@ window.SITE_ASSETS = {
   "6d53e1d9faeef89c53e7f71710d93937": "assets/img/6d53e1d9faeef89c53e7f71710d93937.jpg",
   "b47a9b4c3e258b3f4b38779900e3aacc": "assets/img/b47a9b4c3e258b3f4b38779900e3aacc.jpg",
   "8b2598290e1592e8cec021928428dc76": "assets/img/8b2598290e1592e8cec021928428dc76.jpg",
-  "77aaa46494fa1858dfb53eeb71b78996": "assets/img/77aaa46494fa1858dfb53eeb71b78996.jpg"
+  "77aaa46494fa1858dfb53eeb71b78996": "assets/img/77aaa46494fa1858dfb53eeb71b78996.jpg",
+  "a03d4fd8b13487f7dba0ef3b8ec3c994": "assets/img/a03d4fd8b13487f7dba0ef3b8ec3c994.jpg",
+  "4a9df85e5fcf34d6ff28930fe8841161": "assets/img/4a9df85e5fcf34d6ff28930fe8841161.jpg",
+  "d714c0eab36e9ea63f0afe12975fc453": "assets/img/d714c0eab36e9ea63f0afe12975fc453.jpg",
+  "72a267d2e74bac4e97ce8014c301d7f9": "assets/img/72a267d2e74bac4e97ce8014c301d7f9.jpg"
 };
