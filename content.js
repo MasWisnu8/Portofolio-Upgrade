@@ -569,6 +569,28 @@ window.SITE_CONTENT = {
       "updatedAt": 1795941791109,
       "createdAt": 1795941791109,
       "id": "pmx1ldev8kltb"
+    },
+    {
+      "title": "Trial Mesin - Ometraco & Humeyo",
+      "category": "Trial Mesin",
+      "date": "2026-08-06",
+      "summary": "Melakukan Kunjungan sekaligun trial mesin yang dibutuhkan untuk persiapan Pabrik Baru (Padalarang)",
+      "body": "Mencari mesin yang dibutuhkan sesuai dengan produk yang Chocomory miliki\n1. Melakukan meeting koordinasi terkait speed mesin, outpun/ hour dll\n2. Memastikan terkait retensi dan after sales service\n3. Memastikan kebutuhan safety mesin dan kebutuhan K3 terpenuhi",
+      "link": "",
+      "cover": "b47a9b4c3e258b3f4b38779900e3aacc",
+      "photos": [
+        {
+          "id": "b47a9b4c3e258b3f4b38779900e3aacc",
+          "caption": ""
+        },
+        {
+          "id": "8b2598290e1592e8cec021928428dc76",
+          "caption": ""
+        }
+      ],
+      "updatedAt": 1795942300785,
+      "createdAt": 1795942300785,
+      "id": "pmx1loc4xkjsa"
     }
   ],
   "private": {}
@@ -620,5 +642,7 @@ window.SITE_ASSETS = {
   "4057368fa5bb433e485f6f8555cfe784": "assets/img/4057368fa5bb433e485f6f8555cfe784.jpg",
   "8461d2d857415fad35f9e7497a1178f4": "assets/img/8461d2d857415fad35f9e7497a1178f4.jpg",
   "a66616edc52fb069dac2388a0ed2226d": "assets/img/a66616edc52fb069dac2388a0ed2226d.jpg",
-  "6d53e1d9faeef89c53e7f71710d93937": "assets/img/6d53e1d9faeef89c53e7f71710d93937.jpg"
+  "6d53e1d9faeef89c53e7f71710d93937": "assets/img/6d53e1d9faeef89c53e7f71710d93937.jpg",
+  "b47a9b4c3e258b3f4b38779900e3aacc": "assets/img/b47a9b4c3e258b3f4b38779900e3aacc.jpg",
+  "8b2598290e1592e8cec021928428dc76": "assets/img/8b2598290e1592e8cec021928428dc76.jpg"
 };
