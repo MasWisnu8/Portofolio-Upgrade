@@ -509,6 +509,40 @@ window.SITE_CONTENT = {
       "updatedAt": 1795609455759,
       "createdAt": 1795609455759,
       "id": "pmww3ib9r4ari"
+    },
+    {
+      "title": "Rakernas Chocomory",
+      "category": "Meeting",
+      "date": "2024-11-20",
+      "summary": "Rapat kerja untuk mencapai target achievement di tahun 2025 ",
+      "body": "Terdapat banyak rencana realisasi untuk persiapan 2025 di masing masing quarter\n1. NPD (New Product Development)\n2. Persiapan Pembukaan Toko baru (Ekspansi)\n3. Target Omset tahunan yang harus di capai\n4. Evaluasi masing masing area Operasional & Manufactur",
+      "link": "",
+      "cover": "f4827815e1ebb1893d50802bf9aa22e4",
+      "photos": [
+        {
+          "id": "2c9bd0568c8201921a0c91d8aec8c6e9",
+          "caption": ""
+        },
+        {
+          "id": "f4827815e1ebb1893d50802bf9aa22e4",
+          "caption": ""
+        },
+        {
+          "id": "1ea34ee21e17174cd2a100d801410156",
+          "caption": ""
+        },
+        {
+          "id": "a9744f6edb9bb35a81bc34b247a55ee3",
+          "caption": ""
+        },
+        {
+          "id": "4057368fa5bb433e485f6f8555cfe784",
+          "caption": ""
+        }
+      ],
+      "updatedAt": 1795941568066,
+      "createdAt": 1795941568066,
+      "id": "pmx1l8mrljh9m"
     }
   ],
   "private": {}
@@ -552,5 +586,10 @@ window.SITE_ASSETS = {
   "540cb46df44af505de00e8aaf7a8da40": "assets/img/540cb46df44af505de00e8aaf7a8da40.jpg",
   "744fbbd425a1c2de808b169d506b4385": "assets/img/744fbbd425a1c2de808b169d506b4385.jpg",
   "1f26c9a72f79ff3fd501049772bb08db": "assets/img/1f26c9a72f79ff3fd501049772bb08db.jpg",
-  "50318847c3ca6fa3b8c46ba17b28e8f1": "assets/img/50318847c3ca6fa3b8c46ba17b28e8f1.jpg"
+  "50318847c3ca6fa3b8c46ba17b28e8f1": "assets/img/50318847c3ca6fa3b8c46ba17b28e8f1.jpg",
+  "2c9bd0568c8201921a0c91d8aec8c6e9": "assets/img/2c9bd0568c8201921a0c91d8aec8c6e9.jpg",
+  "f4827815e1ebb1893d50802bf9aa22e4": "assets/img/f4827815e1ebb1893d50802bf9aa22e4.jpg",
+  "1ea34ee21e17174cd2a100d801410156": "assets/img/1ea34ee21e17174cd2a100d801410156.jpg",
+  "a9744f6edb9bb35a81bc34b247a55ee3": "assets/img/a9744f6edb9bb35a81bc34b247a55ee3.jpg",
+  "4057368fa5bb433e485f6f8555cfe784": "assets/img/4057368fa5bb433e485f6f8555cfe784.jpg"
 };
