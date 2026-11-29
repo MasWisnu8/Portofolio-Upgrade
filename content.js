@@ -543,6 +543,32 @@ window.SITE_CONTENT = {
       "updatedAt": 1795941568066,
       "createdAt": 1795941568066,
       "id": "pmx1l8mrljh9m"
+    },
+    {
+      "title": "Rakernas Chocomory",
+      "category": "Meeting",
+      "date": "2024-01-24",
+      "summary": "Persiapan Target Achievement 2024 ",
+      "body": "Terdapat banyak rencana realisasi untuk persiapan 2025 di masing masing quarter\n1. NPD (New Product Development)\n2. Persiapan Pembukaan Toko baru (Ekspansi)\n3. Target Omset tahunan yang harus di capai\n4. Evaluasi masing masing area Operasional & Manufactur",
+      "link": "",
+      "cover": "6d53e1d9faeef89c53e7f71710d93937",
+      "photos": [
+        {
+          "id": "8461d2d857415fad35f9e7497a1178f4",
+          "caption": ""
+        },
+        {
+          "id": "a66616edc52fb069dac2388a0ed2226d",
+          "caption": ""
+        },
+        {
+          "id": "6d53e1d9faeef89c53e7f71710d93937",
+          "caption": ""
+        }
+      ],
+      "updatedAt": 1795941791109,
+      "createdAt": 1795941791109,
+      "id": "pmx1ldev8kltb"
     }
   ],
   "private": {}
@@ -591,5 +617,8 @@ window.SITE_ASSETS = {
   "f4827815e1ebb1893d50802bf9aa22e4": "assets/img/f4827815e1ebb1893d50802bf9aa22e4.jpg",
   "1ea34ee21e17174cd2a100d801410156": "assets/img/1ea34ee21e17174cd2a100d801410156.jpg",
   "a9744f6edb9bb35a81bc34b247a55ee3": "assets/img/a9744f6edb9bb35a81bc34b247a55ee3.jpg",
-  "4057368fa5bb433e485f6f8555cfe784": "assets/img/4057368fa5bb433e485f6f8555cfe784.jpg"
+  "4057368fa5bb433e485f6f8555cfe784": "assets/img/4057368fa5bb433e485f6f8555cfe784.jpg",
+  "8461d2d857415fad35f9e7497a1178f4": "assets/img/8461d2d857415fad35f9e7497a1178f4.jpg",
+  "a66616edc52fb069dac2388a0ed2226d": "assets/img/a66616edc52fb069dac2388a0ed2226d.jpg",
+  "6d53e1d9faeef89c53e7f71710d93937": "assets/img/6d53e1d9faeef89c53e7f71710d93937.jpg"
 };
