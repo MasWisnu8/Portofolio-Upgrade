@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="assets/img/a68603194e91912b9ae31c31ad2cb2ae.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Poppins:wght@300;400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
@@ -574,10 +575,12 @@ body.admin .zrow{padding-top:44px}
 <button class="totop" id="totop" type="button" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
 
 <!-- Animasi: GSAP + ScrollTrigger (gsap.com/docs/v3/Installation) untuk intro & scroll,
-     Motion (motion.dev) untuk interaksi UI: popup, galeri, efek tekan tombol -->
+     Motion (motion.dev) untuk interaksi UI: popup, galeri, efek tekan tombol,
+     Lenis (lenis.dev) untuk smooth scroll yang disinkronkan dengan ScrollTrigger -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@14.14.0/dist/motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
 <script src="content.js"></script>
 <script>
 /* ---------- ICONS ---------- */
@@ -1376,10 +1379,10 @@ function gallery(photos,{onZoom,start=0,lb=false}={}){
 let lbOpen=null;
 function openLightbox(photos,start){
   const g=gallery(photos,{start,lb:true});
-  const close=()=>{ lb.remove(); lbOpen=null; };
+  const close=()=>{ lb.remove(); lbOpen=null; if(!document.querySelector('#modalroot .modal')) lenis?.start(); };
   const lb=h('div',{class:'lightbox',role:'dialog','aria-label':'Galeri foto layar penuh',onclick:e=>{ if(e.target===lb) close(); }},
     h('button',{class:'lbclose',type:'button',onclick:close}, icon('x'),'Tutup'), g);
-  document.body.append(lb); lbOpen={close,g}; try{ g.focus({preventScroll:true}); }catch{}
+  document.body.append(lb); lbOpen={close,g}; lenis?.stop(); try{ g.focus({preventScroll:true}); }catch{}
   const mo=MO(); if(mo){ try{ mo.animate(g,{opacity:[0,1],scale:[.96,1]},{duration:.35,ease:[.22,1,.36,1]}); }catch{} }
 }
 
@@ -1464,7 +1467,7 @@ function fillProjects(grid){
 /* ----- halaman project (1, 2, 3 …) ----- */
 let projPage=1;
 const projPer=()=> innerWidth<=620 ? 4 : 6;
-function goProjPage(n){ projPage=n; fillProjects(); const t=document.getElementById('project'); if(t) t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); }
+function goProjPage(n){ projPage=n; fillProjects(); const t=document.getElementById('project'); if(t) scrollToY(t); }
 function projPager(pages,total,start,count){
   const nums=[]; for(let n=1;n<=pages;n++){ if(n===1||n===pages||Math.abs(n-projPage)<=1) nums.push(n); else if(nums[nums.length-1]!=='…') nums.push('…'); }
   return h('nav',{class:'pager','aria-label':'Halaman project'},
@@ -1666,10 +1669,10 @@ function openModal(content, cls){
   const root=document.getElementById('modalroot');
   const box=h('div',{class:'mbox '+(cls||'')}, h('button',{class:'mclose',html:IC.x,'aria-label':'Tutup',onclick:closeModal}), content);
   const m=h('div',{class:'modal',onclick:e=>{ if(e.target===m) closeModal(); }}, box);
-  root.replaceChildren(m); document.body.style.overflow='hidden';
+  root.replaceChildren(m); document.body.style.overflow='hidden'; lenis?.stop();
   const mo=MO(); if(mo){ try{ mo.animate(box,{opacity:[0,1],y:[30,0],scale:[.96,1]},{type:'spring',bounce:.28,duration:.55}); mo.animate(m,{opacity:[0,1]},{duration:.25}); }catch{} }
 }
-function closeModal(){ document.getElementById('modalroot').replaceChildren(); document.body.style.overflow=''; openPid=null; }
+function closeModal(){ document.getElementById('modalroot').replaceChildren(); document.body.style.overflow=''; openPid=null; if(!lbOpen) lenis?.start(); }
 function confirmBox(title,msg,onYes,yesLabel){
   openModal(h('div',{class:'mpad'}, h('h3',{class:'h',style:'font-size:20px'},title), h('p',{class:'muted',style:'margin-top:8px'},msg),
     h('div',{class:'fact',style:'margin-top:24px'}, h('button',{class:'fbtn',onclick:closeModal},'Batal'), h('button',{class:'fbtn dng',onclick:()=>{closeModal();onYes();}}, yesLabel||'Ya, hapus'))),'sm');
@@ -1863,6 +1866,36 @@ const GS=()=>{ const g=window.gsap; if(RM || !g || typeof g.to!=='function') ret
 const ST=()=> GS() && window.ScrollTrigger ? window.ScrollTrigger : null;
 /* Motion (motion.dev): dipakai untuk interaksi UI — popup, galeri, efek tekan */
 const MO=()=> (!RM && window.Motion && typeof window.Motion.animate==='function') ? window.Motion : null;
+/* Lenis (lenis.dev): smooth scroll; digerakkan oleh ticker GSAP supaya ScrollTrigger selalu sinkron.
+   Tidak aktif bila pengunjung memilih "kurangi animasi" atau library gagal dimuat. */
+let lenis=null;
+(function smoothScroll(){
+  const gs=GS(), L=window.Lenis; if(!gs || typeof L!=='function') return;
+  try{
+    lenis=new L({autoRaf:false, lerp:.1,
+      /* area yang punya scroll sendiri (popup, galeri, layar login) tetap scroll biasa */
+      prevent:node=>!!node?.closest?.('.modal,.lightbox,.gate,#adminroot')});
+    if(window.ScrollTrigger) lenis.on('scroll',window.ScrollTrigger.update);
+    gs.ticker.add(t=>lenis.raf(t*1000)); gs.ticker.lagSmoothing(0);
+    document.documentElement.style.scrollBehavior='auto';
+  }catch{ lenis=null; }
+})();
+/* scroll ke posisi/elemen: lewat Lenis bila aktif, kalau tidak pakai scroll bawaan browser */
+function scrollToY(target,instant){
+  if(lenis){ const y=typeof target==='number'? target : target.getBoundingClientRect().top+scrollY-80;
+    lenis.scrollTo(Math.max(0,y),{immediate:!!instant,force:true}); return; }
+  if(typeof target==='number') window.scrollTo({top:target,behavior:instant||RM?'auto':'smooth'});
+  else target.scrollIntoView({behavior:instant||RM?'auto':'smooth',block:'start'});
+}
+/* klik menu/tautan bagian (#tentang, #kontak…): scroll halus lewat Lenis */
+addEventListener('click',e=>{
+  if(!lenis || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const a=e.target.closest?.('a[href^="#"]'); const id=a?.getAttribute('href').slice(1);
+  if(!id || id==='admin') return;
+  const el=document.getElementById(id); if(!el) return;
+  e.preventDefault(); scrollToY(el);
+  try{ history.pushState(null,'','#'+id); }catch{}
+});
 (function pressFx(){
   const SEL='.btn,.fbtn,.social a,.mclose,.lbclose';
   let cur=null;
@@ -1950,7 +1983,7 @@ function heroIntro(){
 /* navigasi: bayangan saat scroll, tombol kembali ke atas, dan menu aktif sesuai bagian yang sedang dibaca */
 (function navUx(){
   const top=document.getElementById('totop'); let raf=0;
-  top.onclick=()=>window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  top.onclick=()=>scrollToY(0);
   const upd=()=>{ raf=0; const y=scrollY;
     document.getElementById('nav')?.classList.toggle('scrolled',y>10);
     top.classList.toggle('show',y>innerHeight*.9);
@@ -2278,7 +2311,9 @@ function updateRole(){
     db.collection('views').onSnapshot(s=>{ viewsDocs={}; s.docs.forEach(d=>viewsDocs[d.id]=clone(d.data())); if(booted) fillProjects(); },()=>{ viewsSub=false; });
   }
 }
-window.addEventListener('hashchange',()=>{ closeModal(); updateRole(); if(booted){ render(); window.scrollTo(0,0); } });
+/* render ulang hanya saat pindah halaman (tamu ⇄ #admin); klik menu bagian (#tentang, #pengalaman…) cukup scroll */
+let lastRoute=route();
+window.addEventListener('hashchange',()=>{ const r=route(); if(r===lastRoute) return; lastRoute=r; closeModal(); updateRole(); if(booted){ render(); scrollToY(0,true); } });
 const b64=u8=>btoa(String.fromCharCode(...u8));
 async function hashPw(pw, saltB64, iter){
   const enc=new TextEncoder();
