@@ -573,9 +573,11 @@ body.admin .zrow{padding-top:44px}
 <div id="prog"></div>
 <button class="totop" id="totop" type="button" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
 
-<!-- GSAP + ScrollTrigger (CDN, sesuai gsap.com/docs/v3/Installation) -->
+<!-- Animasi: GSAP + ScrollTrigger (gsap.com/docs/v3/Installation) untuk intro & scroll,
+     Motion (motion.dev) untuk interaksi UI: popup, galeri, efek tekan tombol -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@14.14.0/dist/motion.js"></script>
 <script src="content.js"></script>
 <script>
 /* ---------- ICONS ---------- */
@@ -1378,7 +1380,7 @@ function openLightbox(photos,start){
   const lb=h('div',{class:'lightbox',role:'dialog','aria-label':'Galeri foto layar penuh',onclick:e=>{ if(e.target===lb) close(); }},
     h('button',{class:'lbclose',type:'button',onclick:close}, icon('x'),'Tutup'), g);
   document.body.append(lb); lbOpen={close,g}; try{ g.focus({preventScroll:true}); }catch{}
-  const gs=GS(); if(gs){ try{ gs.fromTo(g,{opacity:0,scale:.96},{opacity:1,scale:1,duration:.35,ease:EASE,clearProps:'opacity,transform'}); }catch{} }
+  const mo=MO(); if(mo){ try{ mo.animate(g,{opacity:[0,1],scale:[.96,1]},{duration:.35,ease:[.22,1,.36,1]}); }catch{} }
 }
 
 /* ----- pencarian project ----- */
@@ -1665,7 +1667,7 @@ function openModal(content, cls){
   const box=h('div',{class:'mbox '+(cls||'')}, h('button',{class:'mclose',html:IC.x,'aria-label':'Tutup',onclick:closeModal}), content);
   const m=h('div',{class:'modal',onclick:e=>{ if(e.target===m) closeModal(); }}, box);
   root.replaceChildren(m); document.body.style.overflow='hidden';
-  const gs=GS(); if(gs){ try{ gs.fromTo(box,{opacity:0,y:30,scale:.96},{opacity:1,y:0,scale:1,duration:.6,ease:'back.out(1.4)',clearProps:'opacity,transform'}); gs.fromTo(m,{opacity:0},{opacity:1,duration:.25,clearProps:'opacity'}); }catch{} }
+  const mo=MO(); if(mo){ try{ mo.animate(box,{opacity:[0,1],y:[30,0],scale:[.96,1]},{type:'spring',bounce:.28,duration:.55}); mo.animate(m,{opacity:[0,1]},{duration:.25}); }catch{} }
 }
 function closeModal(){ document.getElementById('modalroot').replaceChildren(); document.body.style.overflow=''; openPid=null; }
 function confirmBox(title,msg,onYes,yesLabel){
@@ -1859,6 +1861,19 @@ const GS=()=>{ const g=window.gsap; if(RM || !g || typeof g.to!=='function') ret
   if(!gsReady){ gsReady=true; if(window.ScrollTrigger) g.registerPlugin(window.ScrollTrigger); }
   return g; };
 const ST=()=> GS() && window.ScrollTrigger ? window.ScrollTrigger : null;
+/* Motion (motion.dev): dipakai untuk interaksi UI — popup, galeri, efek tekan */
+const MO=()=> (!RM && window.Motion && typeof window.Motion.animate==='function') ? window.Motion : null;
+(function pressFx(){
+  const SEL='.btn,.fbtn,.social a,.mclose,.lbclose';
+  let cur=null;
+  const up=()=>{ const el=cur; cur=null; const mo=MO(); if(!el || !mo) return;
+    try{ const a=mo.animate(el,{scale:1},{type:'spring',stiffness:500,damping:22});
+      Promise.resolve(a).then(()=>{ if(cur!==el) el.style.transform=''; },()=>{}); }catch{ el.style.transform=''; } };
+  addEventListener('pointerdown',e=>{ const mo=MO(); if(!mo || adminView()) return;
+    const el=e.target.closest?.(SEL); if(!el) return; cur=el;
+    try{ mo.animate(el,{scale:.94},{type:'spring',stiffness:600,damping:30}); }catch{} },{passive:true});
+  addEventListener('pointerup',up,{passive:true}); addEventListener('pointercancel',up,{passive:true});
+})();
 let io=null, stRefresh=0;
 function reveal(){
   if(adminView()){ document.querySelectorAll('.rv:not(.in)').forEach(e=>e.classList.add('in')); return; }
