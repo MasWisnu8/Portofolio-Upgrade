@@ -244,6 +244,11 @@ window.SITE_CONTENT = {
           "name": "Developed Training Programs",
           "desc": "Mengembangkan program kerja pelatihan karyawan dan meningkatkan kinerja 20%",
           "level": 90
+        },
+        {
+          "name": "Pengaplikasian Data OEE",
+          "desc": "Melakukan perhitungan kapasitas produksi",
+          "level": 100
         }
       ],
       "title": "Keahlian &\nKompetensi"
