@@ -647,7 +647,7 @@ window.SITE_CONTENT = {
       "summary": "Trial Mesin horizontal packing untuk produksi Pie (dry cake)",
       "body": "Uji coba terhadap speed dan custom mesin untuk kebutuhan Pabrik semarang,\npercobaan dengan menggunakan plastik reject dan existing yang di pakai oleh Chocomory.\nhasil sesuai dengan standard yang dimiliki oleh Chocomory",
       "link": "",
-      "cover": "cd7a4c1cd846cc6691fdd319f2f8cb0e",
+      "cover": "462641ce7fd2186e4c0057de485476ed",
       "photos": [
         {
           "id": "462641ce7fd2186e4c0057de485476ed",
@@ -674,7 +674,7 @@ window.SITE_CONTENT = {
           "caption": ""
         }
       ],
-      "updatedAt": 1796367818420,
+      "updatedAt": 1796367836036,
       "createdAt": 1796367818420,
       "id": "pmx8n0nn879g2"
     }
