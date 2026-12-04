@@ -249,6 +249,11 @@ window.SITE_CONTENT = {
           "name": "Pengaplikasian Data OEE",
           "desc": "Melakukan perhitungan kapasitas produksi",
           "level": 100
+        },
+        {
+          "name": "WLA ( Work Load Analisis )",
+          "desc": "Melakukan manpower balancing dan meningkatkan hasil produksi",
+          "level": 95
         }
       ],
       "title": "Keahlian &\nKompetensi"
