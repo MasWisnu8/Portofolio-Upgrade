@@ -627,7 +627,7 @@ window.SITE_CONTENT = {
       "summary": "Trial Mesin Metal Detector dan X-Ray",
       "body": "Menerjemahkan kebutuhan alat pendeteksi temuan berupa penyimpangan terhadap produk dengan menggunakan mesin metal detector atau mesin X-Ray sesuai dengan kebutuhan saat ini",
       "link": "",
-      "cover": "4a9df85e5fcf34d6ff28930fe8841161",
+      "cover": "9cf85cc7ca2b8a692f2f3707bbdc8658",
       "photos": [
         {
           "id": "a03d4fd8b13487f7dba0ef3b8ec3c994",
@@ -644,9 +644,13 @@ window.SITE_CONTENT = {
         {
           "id": "72a267d2e74bac4e97ce8014c301d7f9",
           "caption": ""
+        },
+        {
+          "id": "9cf85cc7ca2b8a692f2f3707bbdc8658",
+          "caption": ""
         }
       ],
-      "updatedAt": 1795942595260,
+      "updatedAt": 1796369609108,
       "createdAt": 1795942595260,
       "id": "pmx1luncsfc1f"
     },
@@ -753,5 +757,6 @@ window.SITE_ASSETS = {
   "8893c8887d3f547a2bdb24f9c1ec9390": "assets/img/8893c8887d3f547a2bdb24f9c1ec9390.jpg",
   "0f6e5ce52ad50c612dc0b9ee0b4ff407": "assets/img/0f6e5ce52ad50c612dc0b9ee0b4ff407.jpg",
   "3052b527d8ac2eb386ab737fb55562eb": "assets/img/3052b527d8ac2eb386ab737fb55562eb.jpg",
-  "683d39411d8b7c94662a51077fd16762": "assets/img/683d39411d8b7c94662a51077fd16762.jpg"
+  "683d39411d8b7c94662a51077fd16762": "assets/img/683d39411d8b7c94662a51077fd16762.jpg",
+  "9cf85cc7ca2b8a692f2f3707bbdc8658": "assets/img/9cf85cc7ca2b8a692f2f3707bbdc8658.jpg"
 };
