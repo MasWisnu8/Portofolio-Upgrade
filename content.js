@@ -127,7 +127,7 @@ window.SITE_CONTENT = {
       "exportLabel": "Riwayat Karier (PDF)",
       "exportShow": false,
       "eyebrow": "Pengalaman",
-      "intro": "Experienced in leading cross-functional teams to improve production efficiency, optimize manpower utilization, reduce operational costs, and maintain product quality in compliance with GMP, HACCP, Food Safety, and company SOPs.",
+      "intro": "Experienced in leading cross-functional teams to improve production efficiency, optimize manpower utilization, reduce operational costs, and maintain product quality in compliance with GMP, HACCP, Food Safety, and company SOPs.\n\nHave Worked at [ Tangerang - Semarang - Bali - Bogor - Bandung ] - available to be Mobile",
       "items": [
         {
           "company": "PT. Chocomory Cokelat Persada",
