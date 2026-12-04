@@ -687,28 +687,6 @@ window.SITE_CONTENT = {
       "updatedAt": 1796367836036,
       "createdAt": 1796367818420,
       "id": "pmx8n0nn879g2"
-    },
-    {
-      "title": "Kenaikan output Produksi dari tahun ke tahun",
-      "category": "Production",
-      "date": "2026-12-04",
-      "summary": "Exspansi produksi ",
-      "body": "Gambaran skema production di PT.Chocomory Cokelat Persada\nBerdasarkan hasil data terkini produksi sudah hampir mencapai puncak. sebagai toko oleh oleh terbaik di Indonesia.\nMeningkatkan kualitas dan dedikasi terbaik untuk konsumen.\n\ndan kami akan terus bertumbuh dengan adanya pembukaan plant baru di padalarang, yang akan membuat produksi terus bertambah besar dengan efisiensi yang kami olah melalui data.",
-      "link": "",
-      "cover": "683d39411d8b7c94662a51077fd16762",
-      "photos": [
-        {
-          "id": "3052b527d8ac2eb386ab737fb55562eb",
-          "caption": ""
-        },
-        {
-          "id": "683d39411d8b7c94662a51077fd16762",
-          "caption": ""
-        }
-      ],
-      "updatedAt": 1796369326725,
-      "createdAt": 1796369326725,
-      "id": "pmx8nwzgl2t9i"
     }
   ],
   "private": {}
