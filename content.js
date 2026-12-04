@@ -639,6 +639,44 @@ window.SITE_CONTENT = {
       "updatedAt": 1795942595260,
       "createdAt": 1795942595260,
       "id": "pmx1luncsfc1f"
+    },
+    {
+      "title": "Trial Mesin Pie bakery",
+      "category": "Trial Mesin",
+      "date": "2026-12-02",
+      "summary": "Trial Mesin horizontal packing untuk produksi Pie (dry cake)",
+      "body": "Uji coba terhadap speed dan custom mesin untuk kebutuhan Pabrik semarang,\npercobaan dengan menggunakan plastik reject dan existing yang di pakai oleh Chocomory.\nhasil sesuai dengan standard yang dimiliki oleh Chocomory",
+      "link": "",
+      "cover": "cd7a4c1cd846cc6691fdd319f2f8cb0e",
+      "photos": [
+        {
+          "id": "462641ce7fd2186e4c0057de485476ed",
+          "caption": ""
+        },
+        {
+          "id": "cd7a4c1cd846cc6691fdd319f2f8cb0e",
+          "caption": ""
+        },
+        {
+          "id": "5ae698ddd43df63362ceecaa44a8291d",
+          "caption": ""
+        },
+        {
+          "id": "4a84adce533960b6527a4f30296f2366",
+          "caption": ""
+        },
+        {
+          "id": "8893c8887d3f547a2bdb24f9c1ec9390",
+          "caption": ""
+        },
+        {
+          "id": "0f6e5ce52ad50c612dc0b9ee0b4ff407",
+          "caption": ""
+        }
+      ],
+      "updatedAt": 1796367818420,
+      "createdAt": 1796367818420,
+      "id": "pmx8n0nn879g2"
     }
   ],
   "private": {}
@@ -697,5 +735,11 @@ window.SITE_ASSETS = {
   "a03d4fd8b13487f7dba0ef3b8ec3c994": "assets/img/a03d4fd8b13487f7dba0ef3b8ec3c994.jpg",
   "4a9df85e5fcf34d6ff28930fe8841161": "assets/img/4a9df85e5fcf34d6ff28930fe8841161.jpg",
   "d714c0eab36e9ea63f0afe12975fc453": "assets/img/d714c0eab36e9ea63f0afe12975fc453.jpg",
-  "72a267d2e74bac4e97ce8014c301d7f9": "assets/img/72a267d2e74bac4e97ce8014c301d7f9.jpg"
+  "72a267d2e74bac4e97ce8014c301d7f9": "assets/img/72a267d2e74bac4e97ce8014c301d7f9.jpg",
+  "462641ce7fd2186e4c0057de485476ed": "assets/img/462641ce7fd2186e4c0057de485476ed.jpg",
+  "cd7a4c1cd846cc6691fdd319f2f8cb0e": "assets/img/cd7a4c1cd846cc6691fdd319f2f8cb0e.jpg",
+  "5ae698ddd43df63362ceecaa44a8291d": "assets/img/5ae698ddd43df63362ceecaa44a8291d.jpg",
+  "4a84adce533960b6527a4f30296f2366": "assets/img/4a84adce533960b6527a4f30296f2366.jpg",
+  "8893c8887d3f547a2bdb24f9c1ec9390": "assets/img/8893c8887d3f547a2bdb24f9c1ec9390.jpg",
+  "0f6e5ce52ad50c612dc0b9ee0b4ff407": "assets/img/0f6e5ce52ad50c612dc0b9ee0b4ff407.jpg"
 };
