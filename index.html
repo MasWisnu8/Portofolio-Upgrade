@@ -14,9 +14,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="assets/img/a68603194e91912b9ae31c31ad2cb2ae.webp">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script defer src="https://cdn.jsdelivr.net/npm/motion@14.14.0/dist/motion.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Poppins:wght@300;400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -574,6 +574,13 @@ body.admin .zrow{padding-top:44px}
 <div id="prog"></div>
 <button class="totop" id="totop" type="button" aria-label="Kembali ke atas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>
 
+<!-- Animasi: GSAP + ScrollTrigger (gsap.com/docs/v3/Installation) untuk intro & scroll,
+     Motion (motion.dev) untuk interaksi UI: popup, galeri, efek tekan tombol,
+     Lenis (lenis.dev) untuk smooth scroll yang disinkronkan dengan ScrollTrigger -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@14.14.0/dist/motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
 <script src="content.js"></script>
 <script>
 /* ---------- ICONS ---------- */
@@ -1372,11 +1379,11 @@ function gallery(photos,{onZoom,start=0,lb=false}={}){
 let lbOpen=null;
 function openLightbox(photos,start){
   const g=gallery(photos,{start,lb:true});
-  const close=()=>{ lb.remove(); lbOpen=null; };
+  const close=()=>{ lb.remove(); lbOpen=null; if(!document.querySelector('#modalroot .modal')) lenis?.start(); };
   const lb=h('div',{class:'lightbox',role:'dialog','aria-label':'Galeri foto layar penuh',onclick:e=>{ if(e.target===lb) close(); }},
     h('button',{class:'lbclose',type:'button',onclick:close}, icon('x'),'Tutup'), g);
-  document.body.append(lb); lbOpen={close,g}; try{ g.focus({preventScroll:true}); }catch{}
-  const mo=MO(); if(mo){ try{ mo.animate(g,{opacity:[0,1],scale:[.96,1]},{duration:.35,ease:EASE}); }catch{} }
+  document.body.append(lb); lbOpen={close,g}; lenis?.stop(); try{ g.focus({preventScroll:true}); }catch{}
+  const mo=MO(); if(mo){ try{ mo.animate(g,{opacity:[0,1],scale:[.96,1]},{duration:.35,ease:[.22,1,.36,1]}); }catch{} }
 }
 
 /* ----- pencarian project ----- */
@@ -1460,7 +1467,7 @@ function fillProjects(grid){
 /* ----- halaman project (1, 2, 3 …) ----- */
 let projPage=1;
 const projPer=()=> innerWidth<=620 ? 4 : 6;
-function goProjPage(n){ projPage=n; fillProjects(); const t=document.getElementById('project'); if(t) t.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'}); }
+function goProjPage(n){ projPage=n; fillProjects(); const t=document.getElementById('project'); if(t) scrollToY(t); }
 function projPager(pages,total,start,count){
   const nums=[]; for(let n=1;n<=pages;n++){ if(n===1||n===pages||Math.abs(n-projPage)<=1) nums.push(n); else if(nums[nums.length-1]!=='…') nums.push('…'); }
   return h('nav',{class:'pager','aria-label':'Halaman project'},
@@ -1662,10 +1669,10 @@ function openModal(content, cls){
   const root=document.getElementById('modalroot');
   const box=h('div',{class:'mbox '+(cls||'')}, h('button',{class:'mclose',html:IC.x,'aria-label':'Tutup',onclick:closeModal}), content);
   const m=h('div',{class:'modal',onclick:e=>{ if(e.target===m) closeModal(); }}, box);
-  root.replaceChildren(m); document.body.style.overflow='hidden';
+  root.replaceChildren(m); document.body.style.overflow='hidden'; lenis?.stop();
   const mo=MO(); if(mo){ try{ mo.animate(box,{opacity:[0,1],y:[30,0],scale:[.96,1]},{type:'spring',bounce:.28,duration:.55}); mo.animate(m,{opacity:[0,1]},{duration:.25}); }catch{} }
 }
-function closeModal(){ document.getElementById('modalroot').replaceChildren(); document.body.style.overflow=''; openPid=null; }
+function closeModal(){ document.getElementById('modalroot').replaceChildren(); document.body.style.overflow=''; openPid=null; if(!lbOpen) lenis?.start(); }
 function confirmBox(title,msg,onYes,yesLabel){
   openModal(h('div',{class:'mpad'}, h('h3',{class:'h',style:'font-size:20px'},title), h('p',{class:'muted',style:'margin-top:8px'},msg),
     h('div',{class:'fact',style:'margin-top:24px'}, h('button',{class:'fbtn',onclick:closeModal},'Batal'), h('button',{class:'fbtn dng',onclick:()=>{closeModal();onYes();}}, yesLabel||'Ya, hapus'))),'sm');
@@ -1848,63 +1855,125 @@ async function togglePreview(){
   preview=!preview; render(); window.scrollTo({top:0});
 }
 
-/* ---------- REVEAL ---------- */
-const EASE=[.22,1,.36,1];
+/* ---------- ANIMASI (GSAP + ScrollTrigger) ---------- */
+const EASE='power3.out';
 const RM=(()=>{ try{ return matchMedia('(prefers-reduced-motion: reduce)').matches; }catch{ return false; } })();
+let gsReady=false;
+/* kembalikan gsap bila sudah termuat & pengunjung tidak memilih "kurangi animasi" */
+const GS=()=>{ const g=window.gsap; if(RM || !g || typeof g.to!=='function') return null;
+  if(!gsReady){ gsReady=true; if(window.ScrollTrigger) g.registerPlugin(window.ScrollTrigger); }
+  return g; };
+const ST=()=> GS() && window.ScrollTrigger ? window.ScrollTrigger : null;
+/* Motion (motion.dev): dipakai untuk interaksi UI — popup, galeri, efek tekan */
 const MO=()=> (!RM && window.Motion && typeof window.Motion.animate==='function') ? window.Motion : null;
-let io=null;
+/* Lenis (lenis.dev): smooth scroll; digerakkan oleh ticker GSAP supaya ScrollTrigger selalu sinkron.
+   Tidak aktif bila pengunjung memilih "kurangi animasi" atau library gagal dimuat. */
+let lenis=null;
+(function smoothScroll(){
+  const gs=GS(), L=window.Lenis; if(!gs || typeof L!=='function') return;
+  try{
+    lenis=new L({autoRaf:false, lerp:.1,
+      /* area yang punya scroll sendiri (popup, galeri, layar login) tetap scroll biasa */
+      prevent:node=>!!node?.closest?.('.modal,.lightbox,.gate,#adminroot')});
+    if(window.ScrollTrigger) lenis.on('scroll',window.ScrollTrigger.update);
+    gs.ticker.add(t=>lenis.raf(t*1000)); gs.ticker.lagSmoothing(0);
+    document.documentElement.style.scrollBehavior='auto';
+  }catch{ lenis=null; }
+})();
+/* scroll ke posisi/elemen: lewat Lenis bila aktif, kalau tidak pakai scroll bawaan browser */
+function scrollToY(target,instant){
+  if(lenis){ const y=typeof target==='number'? target : target.getBoundingClientRect().top+scrollY-80;
+    lenis.scrollTo(Math.max(0,y),{immediate:!!instant,force:true}); return; }
+  if(typeof target==='number') window.scrollTo({top:target,behavior:instant||RM?'auto':'smooth'});
+  else target.scrollIntoView({behavior:instant||RM?'auto':'smooth',block:'start'});
+}
+/* klik menu/tautan bagian (#tentang, #kontak…): scroll halus lewat Lenis */
+addEventListener('click',e=>{
+  if(!lenis || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const a=e.target.closest?.('a[href^="#"]'); const id=a?.getAttribute('href').slice(1);
+  if(!id || id==='admin') return;
+  const el=document.getElementById(id); if(!el) return;
+  e.preventDefault(); scrollToY(el);
+  try{ history.pushState(null,'','#'+id); }catch{}
+});
+(function pressFx(){
+  const SEL='.btn,.fbtn,.social a,.mclose,.lbclose';
+  let cur=null;
+  const up=()=>{ const el=cur; cur=null; const mo=MO(); if(!el || !mo) return;
+    try{ const a=mo.animate(el,{scale:1},{type:'spring',stiffness:500,damping:22});
+      Promise.resolve(a).then(()=>{ if(cur!==el) el.style.transform=''; },()=>{}); }catch{ el.style.transform=''; } };
+  addEventListener('pointerdown',e=>{ const mo=MO(); if(!mo || adminView()) return;
+    const el=e.target.closest?.(SEL); if(!el) return; cur=el;
+    try{ mo.animate(el,{scale:.94},{type:'spring',stiffness:600,damping:30}); }catch{} },{passive:true});
+  addEventListener('pointerup',up,{passive:true}); addEventListener('pointercancel',up,{passive:true});
+})();
+let io=null, stRefresh=0;
 function reveal(){
-  const els=[...document.querySelectorAll('.rv:not(.in)')];
-  if(adminView()){ els.forEach(e=>e.classList.add('in')); return; }
-  const mo=MO();
-  if(mo && typeof mo.inView==='function'){
+  if(adminView()){ document.querySelectorAll('.rv:not(.in)').forEach(e=>e.classList.add('in')); return; }
+  const gs=GS(), st=ST();
+  if(gs && st){
     try{
       document.body.classList.add('m');
-      els.forEach(el=>{ if(el._mv) return; el._mv=1;
-        mo.inView(el,()=>{
-          const sib=[...(el.parentElement?.children||[])].filter(x=>x.classList.contains('rv'));
-          const d=(Math.max(0,sib.indexOf(el))%4)*.09;
-          try{ const a=mo.animate(el,{opacity:[0,1],y:[34,0],filter:['blur(6px)','blur(0px)']},{duration:.85,delay:d,ease:EASE});
-            Promise.resolve(a).then(()=>{ el.classList.add('in'); el.style.filter=''; }, ()=>el.classList.add('in')); }catch{ el.classList.add('in'); }
-          setTimeout(()=>{ el.classList.add('in'); },2500);
-        },{amount:.12});
-      });
+      /* buang trigger milik elemen yang sudah tidak ada (setelah render ulang) */
+      st.getAll().forEach(t=>{ if(t.trigger && !t.trigger.isConnected) t.kill(); });
+      const els=[...document.querySelectorAll('.rv:not(.in)')].filter(e=>!e._gs);
+      els.forEach(e=>{ e._gs=1; });
+      if(els.length){
+        gs.set(els,{opacity:0,y:34,filter:'blur(6px)'});
+        st.batch(els,{start:'top 90%',once:true,onEnter:batch=>gs.to(batch,{opacity:1,y:0,filter:'blur(0px)',duration:.85,ease:EASE,stagger:.09,overwrite:true,
+          onComplete:()=>{ batch.forEach(x=>x.classList.add('in')); gs.set(batch,{clearProps:'opacity,transform,filter'}); }})});
+      }
+      cancelAnimationFrame(stRefresh); stRefresh=requestAnimationFrame(()=>st.refresh());
       return;
-    }catch{ document.body.classList.remove('m'); }
+    }catch{ document.body.classList.remove('m'); document.querySelectorAll('.rv').forEach(e=>{ e.style.opacity=''; e.style.transform=''; e.style.filter=''; }); }
   }
   if(!('IntersectionObserver' in window)){ document.querySelectorAll('.rv').forEach(e=>e.classList.add('in')); return; }
   io?.disconnect(); io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target);} }),{threshold:.12});
   document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e));
 }
-
+/* parallax halus foto profil saat halaman di-scroll (desktop saja) */
+let heroPx=null;
+function heroParallax(){
+  const gs=GS(), st=ST(); if(!gs || !st || adminView()) return;
+  heroPx?.revert(); heroPx=gs.matchMedia();
+  heroPx.add('(min-width: 900px)',()=>{
+    const img=document.querySelector('.hero-photo img'), hero=document.querySelector('.hero');
+    if(img && hero) gs.to(img,{yPercent:8,ease:'none',scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub:.6}});
+  });
+}
 /* ---------- BOOT ---------- */
 function done(){ if(booted) return; booted=true; dlog('boot',{route:route(), admin:isAdmin, canEdit:canEditCap, db:!!db, ua:navigator.userAgent.slice(0,140), w:innerWidth}); document.getElementById('loader')?.remove(); render(); heroIntro(); }
 function heroIntro(){
   if(adminView()) return;
-  const go=()=>{ const mo=MO(); if(!mo) return false;
+  const go=()=>{ const gs=GS(); if(!gs) return false;
     const q=sel=>document.querySelector(sel), qa=sel=>[...document.querySelectorAll(sel)];
-    const seg=[]; const add=(t,kf,o)=>{ if(t && (!Array.isArray(t)||t.length)) seg.push([t,kf,o]); };
-    add(q('.hero-card'),{opacity:[0,1],scale:[.97,1]},{duration:.9,ease:EASE});
-    add(q('.greet'),{opacity:[0,1],x:[-24,0]},{duration:.5,at:'-0.55',ease:EASE});
-    add(q('.name'),{opacity:[0,1],y:[46,0],filter:['blur(10px)','blur(0px)']},{duration:.9,at:'-0.3',ease:EASE});
-    add(q('.role'),{opacity:[0,1],y:[14,0]},{duration:.5,at:'-0.45',ease:EASE});
-    add(q('.intro'),{opacity:[0,1],y:[14,0]},{duration:.55,at:'-0.35',ease:EASE});
-    add(q('.sig'),{opacity:[0,1],clipPath:['inset(0 100% 0 0)','inset(0 0% 0 0)']},{duration:1.2,at:'-0.25',ease:'easeInOut'});
-    add(q('.hero .cta'),{opacity:[0,1],y:[14,0]},{duration:.5,at:'-0.9',ease:EASE});
-    add(q('.hero-photo'),{opacity:[0,1],y:[50,0],scale:[.94,1]},{duration:1.1,at:0.15,ease:EASE});
-    add(qa('.social a'),{opacity:[0,1],scale:[0,1]},{duration:.45,delay:mo.stagger? mo.stagger(.08):0,at:'-0.6'});
-    add(qa('.stat'),{opacity:[0,1],y:[18,0]},{duration:.55,delay:mo.stagger? mo.stagger(.08):0,at:'-0.7',ease:EASE});
-    try{ mo.animate(seg); }catch{ return false; }
+    const tl=gs.timeline({defaults:{ease:EASE}}), used=[];
+    const add=(t,from,dur,pos,extra)=>{ if(!t || (Array.isArray(t)&&!t.length)) return; used.push(t); tl.from(t,{...from,duration:dur,...(extra||{})},pos); };
+    try{
+      add(q('.hero-card'),{opacity:0,scale:.97},.9,0);
+      add(q('.greet'),{opacity:0,x:-24},.5,'-=0.55');
+      add(q('.name'),{opacity:0,y:46,filter:'blur(10px)'},.9,'-=0.3');
+      add(q('.role'),{opacity:0,y:14},.5,'-=0.45');
+      add(q('.intro'),{opacity:0,y:14},.55,'-=0.35');
+      add(q('.sig'),{opacity:0,clipPath:'inset(0 100% 0 0)'},1.2,'-=0.25',{ease:'power2.inOut'});
+      add(q('.hero .cta'),{opacity:0,y:14},.5,'-=0.9');
+      add(q('.hero-photo'),{opacity:0,y:50,scale:.94},1.1,0.15);
+      add(qa('.social a'),{opacity:0,scale:0},.45,'-=0.6',{stagger:.08,ease:'back.out(2)'});
+      add(qa('.stat'),{opacity:0,y:18},.55,'-=0.7',{stagger:.08});
+      tl.eventCallback('onComplete',()=>gs.set(used.flat(),{clearProps:'opacity,transform,filter,clipPath'}));
+    }catch{ return false; }
     // count-up angka statistik
     qa('.stat .n').forEach((el,i)=>{ if(!el.dataset.target) return; el._counting=true;
       const done=()=>{ el._counting=false; el.textContent=el.dataset.target+el.dataset.suf; };
-      try{ mo.animate(0,1,{duration:1.6,delay:1+i*.12,ease:EASE,onUpdate:p=>{ el.textContent=Math.round(p*(+el.dataset.target||0))+el.dataset.suf; },onComplete:done}); }catch{ done(); }
+      const o={v:0};
+      try{ gs.to(o,{v:+el.dataset.target||0,duration:1.6,delay:1+i*.12,ease:EASE,onUpdate:()=>{ el.textContent=Math.round(o.v)+el.dataset.suf; },onComplete:done}); }catch{ done(); }
       setTimeout(()=>{ if(el._counting) done(); },4500); });
     // jaring pengaman: jangan sampai ada yang tertinggal transparan
-    setTimeout(()=>seg.forEach(([t])=>[].concat(t).forEach(el=>{ if(+getComputedStyle(el).opacity<.05){ el.style.opacity='1'; el.style.transform='none'; el.style.clipPath='none'; el.style.filter='none'; } })),4000);
+    setTimeout(()=>used.flat().forEach(el=>{ if(+getComputedStyle(el).opacity<.05){ el.style.opacity='1'; el.style.transform='none'; el.style.clipPath='none'; el.style.filter='none'; } }),4000);
+    heroParallax();
     return true;
   };
-  if(!go()){ let n=0; const t=setInterval(()=>{ if(MO()){ clearInterval(t); if(scrollY<200) go(); } else if(++n>8) clearInterval(t); },80); }
+  if(!go()){ let n=0; const t=setInterval(()=>{ if(GS()){ clearInterval(t); if(scrollY<200) go(); } else if(++n>8) clearInterval(t); },80); }
 }
 (function progress(){
   const bar=document.getElementById('prog'); let raf=0;
@@ -1914,7 +1983,7 @@ function heroIntro(){
 /* navigasi: bayangan saat scroll, tombol kembali ke atas, dan menu aktif sesuai bagian yang sedang dibaca */
 (function navUx(){
   const top=document.getElementById('totop'); let raf=0;
-  top.onclick=()=>window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
+  top.onclick=()=>scrollToY(0);
   const upd=()=>{ raf=0; const y=scrollY;
     document.getElementById('nav')?.classList.toggle('scrolled',y>10);
     top.classList.toggle('show',y>innerHeight*.9);
@@ -2242,7 +2311,9 @@ function updateRole(){
     db.collection('views').onSnapshot(s=>{ viewsDocs={}; s.docs.forEach(d=>viewsDocs[d.id]=clone(d.data())); if(booted) fillProjects(); },()=>{ viewsSub=false; });
   }
 }
-window.addEventListener('hashchange',()=>{ closeModal(); updateRole(); if(booted){ render(); window.scrollTo(0,0); } });
+/* render ulang hanya saat pindah halaman (tamu ⇄ #admin); klik menu bagian (#tentang, #pengalaman…) cukup scroll */
+let lastRoute=route();
+window.addEventListener('hashchange',()=>{ const r=route(); if(r===lastRoute) return; lastRoute=r; closeModal(); updateRole(); if(booted){ render(); scrollToY(0,true); } });
 const b64=u8=>btoa(String.fromCharCode(...u8));
 async function hashPw(pw, saltB64, iter){
   const enc=new TextEncoder();
